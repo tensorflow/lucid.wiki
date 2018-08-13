@@ -6,9 +6,11 @@ Sadly, this is a very common situation, and there's a lot of reasons why this ha
 
 This is the most common reason visualizations from a new model don't work.
 
-When you train a model, in parameters fed into it have some valid range. Unfortunately, even within vision models, this can vary a great deal! Some models allow pixels to be in `(0, 1)`, `(-1, 1)` `(0, 255)`, `(-117, 255-117)` and other ranges. Worse, this often isn't well documented.
+When you train a model, in parameters fed into it have some valid range. Unfortunately, even within vision models, this can vary a great deal! Some models allow pixels to be in `(0, 1)`, `(-1, 1)` `(0, 255)`, `(-117, 255-117)` and other ranges.
 
+Ideally, you'd find the correct range documented somewhere. Unfortunately, it often isn't explicitly documented. One trick is to look for a script to run inference on the graph and see what that is doing.
 
+Failing this, it can also help to do 
 
 ## Lack of transformation robustness
 
