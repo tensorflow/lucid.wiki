@@ -94,7 +94,7 @@ with tf.Graph().as_default() as graph, tf.Session() as sess:
 
 `Model.save()` can save directly to a Google Cloud bucket if your computer is properly authenticated with Google Cloud. This can be useful for permanently archiving your model for future visualization and analysis, making it accessible across servers, and sharing with others.
 
-```
+```py
 Model.save("gs://bucket-name/saved_model_path/model_name.pb", ...)
 ```
 
