@@ -90,6 +90,15 @@ with tf.Graph().as_default() as graph, tf.Session() as sess:
     )
 ```
 
+# Keras Specific Advice
+
+Keras doesn't register it's session as default. As such, you'll want to do something like this:
+
+```py
+with K.get_session().as_default():
+    ...
+```
+
 # Exporting Directly to Google Cloud Storage
 
 `Model.save()` can save directly to a Google Cloud bucket if your computer is properly authenticated with Google Cloud. This can be useful for permanently archiving your model for future visualization and analysis, making it accessible across servers, and sharing with others.
