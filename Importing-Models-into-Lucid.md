@@ -128,8 +128,8 @@ This is expected. The layer list only exists in manually defined classes, like t
 
 This is because `model.layers` is a human defined list of layers of interest. There are a few reasons for this:
 
-(1) For most purposes, you do not need layers defined. We didn't wish to make exporting models much more complicated for something only needed in some cases.
-(2) Automatically crating a list of layers would require us to heuristically determine which nodes in the graphs are "layers." We now have pretty good heuristics for guessing which layers are of interest, but we didn't when we made this originally. Even these improved heuristics break for unusual models.
-(3) The most important aspect of having layers is having layer.activations, an array of how the layer responds to a fixed set of ImageNet classes. Creating these requires access to ImageNet, and would make importing models much slower and more difficult.
+1. For most purposes, you do not need layers defined. We didn't wish to make exporting models much more complicated for something only needed in some cases.
+2.  Automatically crating a list of layers would require us to heuristically determine which nodes in the graphs are "layers." We now have pretty good heuristics for guessing which layers are of interest, but we didn't when we made this originally. Even these improved heuristics break for unusual models.
+3. The most important aspect of having layers is having layer.activations, an array of how the layer responds to a fixed set of ImageNet classes. Creating these requires access to ImageNet, and would make importing models much slower and more difficult.
 
 If you want to create a manually defined Model class, look at examples in modelzoo.
